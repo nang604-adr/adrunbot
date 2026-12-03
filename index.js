@@ -2859,6 +2859,9 @@ async function buildSummary(sheets, name) {
   return { type:"text", text:`📊 ${name} เดือน ${mm}/${yy}\n⏱ ${h} ชม.\n🌅 วันหยุด ${hl} วัน\nรายการ ${mine.length} รายการ` };
 }
 
+// ── ★ v1.50: แบบประเมินพนักงานประจำปี (แยกไฟล์ review.js — ไม่แตะระบบ OT/ลา/payroll) ──
+require("./review")(app, { getSheetsClient, getEmployees, verifyLineIdToken, client });
+
 // ── Start ─────────────────────────────────────────────────────
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`🟢 OT Bot + LIFF on port ${PORT} (v1.1 B+)`));

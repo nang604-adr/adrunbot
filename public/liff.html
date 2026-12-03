@@ -283,6 +283,7 @@ textarea{resize:none;height:70px}
     <button class="tab" onclick="showTab('admin')" id="tab-admin" style="display:none">🔐 Admin</button>
     <button class="tab" onclick="showTab('settings')" id="tab-settings" style="display:none">⚙️ ตั้งค่า</button>
     <!-- ★ v1.32: tab สำหรับ supervisor (ป้ายตัวเลขจำนวนรอบที่รออนุมัติ) -->
+    <button class="tab" onclick="showTab('review')" id="tab-review" style="display:none">📝 ประเมินปี</button>
     <button class="tab" onclick="showTab('supervisor')" id="tab-supervisor" style="display:none">📥 อนุมัติ <span id="supBadge" style="background:#ef6c00;color:#fff;font-size:9px;padding:1px 5px;border-radius:8px;margin-left:2px;display:none">0</span></button>
   </div>
 
@@ -507,6 +508,11 @@ textarea{resize:none;height:70px}
       <div id="settings-holidays" style="display:none"></div>
     </div>
 
+    <!-- ★ v1.50: ══════════════════ ANNUAL REVIEW TAB ══════════════════ -->
+    <div class="section" id="sec-review">
+      <div id="review-content"></div>
+    </div>
+
     <!-- ★ v1.32: ══════════════════ SUPERVISOR TAB ══════════════════ -->
     <div class="section" id="sec-supervisor">
       <div id="supervisor-content">
@@ -694,6 +700,9 @@ async function init() {
       refreshSupervisorBadge().catch(() => {});  // โหลด badge ตัวเลข
     }
 
+    // ★ v1.50: แท็บประเมินประจำปี (โชว์เฉพาะคนที่อยู่ในรายชื่อ)
+    if (window.reviewBoot) reviewBoot(); else window.__reviewPending = true;
+
     // ★ v1.13: ถ้าไม่ found และไม่ใช่ admin → แสดงหน้า self-claim
     if (!me.found && !me.isAdmin) {
       document.getElementById("loading").style.display = "none";
@@ -814,7 +823,7 @@ function showMyLineId() {
 // TABS
 // ══════════════════════════════════════════════════════════════
 function showTab(name) {
-  ["record","myot","admin","settings","supervisor"].forEach(t => {
+  ["record","myot","admin","settings","supervisor","review"].forEach(t => {
     const sec = document.getElementById(`sec-${t}`);
     if (sec) sec.classList.toggle("show", t === name);
     document.getElementById(`tab-${t}`)?.classList.toggle("active", t === name);
@@ -823,6 +832,7 @@ function showTab(name) {
   if (name === "admin")      loadAdmin();
   if (name === "settings")   loadSettings();
   if (name === "supervisor") loadSupervisor();
+  if (name === "review")     loadReview();   // ★ v1.50
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -4165,5 +4175,6 @@ function toast(msg, type="ok") {
 // ══════════════════════════════════════════════════════════════
 init();
 </script>
+<script src="/review-ui.js"></script>
 </body>
 </html>
